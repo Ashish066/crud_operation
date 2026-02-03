@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+{%extends 'testapp/base.html'%}
+  {%block body_block%}
+  <h1>EMPLOYEE INFORMATION</h1><hr>
+  {%if records%}
+  <table border=5 align='center'>
+    <thead border=2>
+      <th>EMPLOYEE S.NO.</th>
+      <th>EMPLOYEE NAME</th>
+      <th>EMPLOYEE SALARY</th>
+      <th>EMPLOYEE ADDRESS</th>
+      <th>ACTIONS</th>
+    </thead>
+    {%for record in records%}
+      <tr>
+        <td>{{record.esno}}</td>
+        <td>{{record.ename}}</td>
+        <td>{{record.esal}}</td>
+        <td>{{record.eaddr}}</td>
+        <td><a href="/update/{{record.id}}" class="btn btn-success btn-sm">update</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="/delet/{{record.id}}" class="btn btn-danger btn-sm">delet</a></td>
+      </tr>
+      {%endfor%}
+  </table>
+  {%else%}
+  <h1>THERE IS NO DATA IS AVAILABLE IN WEB</h1>
+  {%endif%}
+  <br><br>
+  <a href="/insert"class="btn btn-warning btn-lg">INSERT RECORD IN TABLE</a>
+  <br><br><br><br><br>
+
+  {%endblock%}

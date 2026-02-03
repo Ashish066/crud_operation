@@ -1,0 +1,10 @@
+{%extends 'testapp/base.html'%}
+{%block body_block%}
+<br><br>
+<h1>PLEASE ENTER EMPLOYEE INFORMATION</h1><hr><br><br>
+<form  method="post">
+  {{form.as_p}}
+  {%csrf_token%}
+  <input type="submit" name="" class="btn btn-info btn-lg" value="submit">
+</form>
+{%endblock%}
